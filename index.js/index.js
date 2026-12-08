@@ -23,10 +23,6 @@ client.on('qr', async (qr) => {
         qrcode.generate(qr, { small: true });
     }
 });
-    console.log('امسح الكود QR:');
-    qrcode.generate(qr, { small: true });
-});
-
 client.on('ready', () => console.log('البوت جاهز ✅'));
 
 const drivers = [];
