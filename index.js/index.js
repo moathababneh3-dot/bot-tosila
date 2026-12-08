@@ -14,7 +14,15 @@ const client = new Client({
     }
 });
 
-client.on('qr', qr => {
+client.on('qr', async (qr) => {
+    try {
+        const code = await client.requestPairingCode('962775582329');
+        console.log('PAIRING CODE: ' + code);
+    } catch (e) {
+        console.log('QR FALLBACK');
+        qrcode.generate(qr, { small: true });
+    }
+});
     console.log('امسح الكود QR:');
     qrcode.generate(qr, { small: true });
 });
